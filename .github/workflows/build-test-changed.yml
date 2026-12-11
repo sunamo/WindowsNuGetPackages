@@ -10,8 +10,14 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
-        submodules: recursive
         fetch-depth: 0
+
+    - name: Checkout submodules
+      shell: bash
+      run: |
+        # SunamoYouTube.Uwp lives on Azure DevOps and the runner has no SSH key for it.
+        git config --global url."https://github.com/".insteadOf git@github.com:
+        git -c submodule.SunamoYouTube.Uwp.update=none submodule update --init --recursive
 
     - name: Checkout pinp for the shared rule checker
       uses: actions/checkout@v4
